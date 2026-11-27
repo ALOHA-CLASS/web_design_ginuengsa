@@ -6,13 +6,13 @@ $(function() {
   // 슬라이드(가로 무한반복)
   const speed = 500, time = 2000;
   const $slide = $(".slide");
-  const $container = $(".slides");
+  const $box = $(".slides");
   const size = $slide.width();
-  $container.width(size * $slide.length);
+  $box.width(size * $slide.length);
   setInterval(function() {
-    $container.animate({ left: -size }, speed, function() {
-      $container.css("left", "0");
-      $container.append($(".slide").first());
+    $box.animate({ left: -size }, speed, function() {
+      $box.css("left", "0");
+      $box.append($(".slide").first());
     });
   }, time);
 

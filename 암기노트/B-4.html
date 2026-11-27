@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B-4 웹디자인기능사 암기 노트</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+<style>
+:root{--main:#0331aa;--ink:#263238;--muted:#607080;--line:#dce3eb;--bg:#f4f7fb;--code:#172033;--accent:#eaf0ff;--accent2:#e4fbe6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard","Noto Sans KR",Arial,sans-serif}
+header.hero{background:linear-gradient(135deg,#062b91,#315ee8);color:#fff;padding:42px 22px}
+.wrap{max-width:1050px;margin:auto;padding:0 20px}.hero h1{margin:0 0 8px;font-size:30px}.hero p{margin:0;opacity:.9}
+nav.toc{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0}
+nav.toc a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;color:var(--main);text-decoration:none;font-weight:700}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:25px;margin:18px 0;box-shadow:0 4px 14px #20305008}
+h2{font-size:23px;margin:0 0 15px;color:var(--main);border-bottom:2px solid var(--accent);padding-bottom:10px}
+h3{font-size:17px;margin:22px 0 8px}p{margin:8px 0}.point{background:var(--accent);padding:12px 15px;border-radius:6px;margin:12px 0}
+.check{background:var(--accent2);padding:12px 15px;border-radius:6px;margin:12px 0}
+ul{padding-left:22px}li{margin:4px 0}
+pre{background:var(--code);color:#e8edf7;padding:18px;border-radius:9px;overflow:auto;font:16px/1.7 Consolas,monospace;white-space:pre;tab-size:2} pre code{font:inherit;line-height:inherit}
+code{font-family:Consolas,monospace}.tag{color:#0b63ce;font-weight:700}
+table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border:1px solid var(--line);padding:9px 11px;text-align:left}th{background:#f0f4fb}
+.small{color:var(--muted);font-size:14px}.check{color:#13734b;font-weight:700}
+footer.note{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:650px){section{padding:18px}.hero h1{font-size:24px}pre{font-size:12px}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <h1>B-4 웹디자인기능사 암기 노트</h1>
+  <p>산업대학교 · 1200px 중앙 · 제공 로고 · 가로 100% 멀티 메뉴 · 가로 슬라이드 · 공지/갤러리 별도 + 바로가기</p>
+  <p class="small" style="color:#e2e9ff">HTML 구조와 CSS 선택자, jQuery 동작을 영역별로 나누어 빠르게 복습합니다.</p>
+ </div>
+</header>
+<main class="wrap">
+<nav class="toc">
+ <a href="#header">01 헤더</a><a href="#slide">02 슬라이드</a><a href="#contents">03 콘텐츠</a><a href="#footer">04 푸터</a><a href="#modal">05 레이어 팝업</a><a href="#files">06 파일 구조</a>
+</nav>
+
+<section id="header">
+<h2>01. 헤더 (로고 + 가로 100% 멀티 메뉴)</h2>
+<div class="point"><b>암기 키워드</b> : header(relative) → logo → nav.main(메인 메뉴) → nav.sub(absolute, 100%) → 마우스 진입 시 slideDown, 이탈 시 slideUp</div>
+<h3>HTML 구조</h3>
+<pre>&lt;header&gt;
+  &lt;a href="#" class="logo"&gt;&lt;img src="images/logo.png" alt="로고"&gt;&lt;/a&gt;
+
+  &lt;!-- 가로 100% 멀티메뉴 --&gt;
+  &lt;nav class="main"&gt;
+    &lt;ul class="main-menu"&gt;
+      &lt;li&gt;&lt;a href="#"&gt;메인메뉴&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;메인메뉴&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;메인메뉴&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;메인메뉴&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+
+  &lt;nav class="sub"&gt;
+    &lt;div class="inner"&gt;
+      &lt;ul class="sub-menu"&gt;
+        &lt;li&gt;&lt;a href="#"&gt;서브메뉴&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;서브메뉴&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;서브메뉴&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;서브메뉴&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;!-- 위 ul.sub-menu를 메인 메뉴 개수(4개)만큼 반복 --&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</pre>
+<p class="small">nav.sub 안의 ul.sub-menu는 메인 메뉴 개수(4개)만큼 반복하고, 각 ul 안의 li도 4개입니다.</p>
+<h3>공통 CSS (초기화 · 레이아웃)</h3>
+<pre>@charset "utf-8";
+:root { --main: #0331aa; }
+* { margin: 0; padding: 0; list-style: none; box-sizing: border-box; }
+a { text-decoration: none; color: #333; }
+body { background: #fff; color: #333; }
+
+.container { width: 1200px; margin: auto; }
+section { width: 100%; }
+#slides { height: 300px; }
+#contents { height: 200px; }
+footer { width: 100%; height: 100px; }</pre>
+<div class="point"><b>기억하기</b> : header · footer는 <code>.container</code> 밖에 두어 배경이 100% 너비로 깔리고, 슬라이드와 콘텐츠만 <code>.container</code>(1200px, margin:auto) 안에 들어갑니다. <code>--main</code> 주조색은 #0331aa입니다.</div>
+<h3>CSS 핵심</h3>
+<pre>header { position: relative; width: 100%; height: 100px; background: var(--main); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; }
+
+header .logo a img { width: 200px; height: auto; }
+
+header nav { display: flex; height: 100%; z-index: 10; }
+header nav .main-menu { display: flex; align-items: end; }
+header nav .main-menu li { width: 200px; height: 50px; line-height: 50px; text-align: center; }
+header nav .main-menu li a { color: white; display: inline-block; width: 100%; height: 100%; }
+header nav .main-menu li a:hover { background-color: #333333; }
+
+header nav.sub { position: absolute; top: 100%; left: 0; display: none; width: 100%; height: calc(50px * 4); }
+header nav.sub .inner { display: flex; justify-content: end; align-items: center; padding: 0 20px; background-color: #eeeeee; }
+header nav.sub .sub-menu &gt; li { width: 200px; height: 50px; line-height: 50px; text-align: center; }
+header nav.sub .sub-menu &gt; li a { display: inline-block; width: 100%; height: 100%; color: var(--main); }
+header nav.sub .sub-menu &gt; li a:hover { background-color: var(--main); color: white; }</pre>
+<table><tr><th>코드</th><th>역할</th></tr>
+<tr><td><code>header { position: relative }</code></td><td>서브 메뉴(nav.sub)를 헤더 기준으로 배치하기 위한 기준점</td></tr>
+<tr><td><code>nav.sub { position: absolute; top: 100%; left: 0; width: 100% }</code></td><td>헤더 바로 아래에 100% 너비로 펼침</td></tr>
+<tr><td><code>nav.sub { display: none }</code></td><td>처음에는 숨김 (slideDown으로 표시)</td></tr>
+<tr><td><code>height: calc(50px * 4)</code></td><td>서브 메뉴 li 4개(50px) 높이</td></tr>
+<tr><td><code>.inner { justify-content: end }</code></td><td>서브 ul 4개를 오른쪽(메인 메뉴 열 위치)으로 정렬</td></tr>
+<tr><td><code>li { width: 200px; height: 50px }</code></td><td>메인/서브 메뉴 칸 크기를 같게 맞춰 세로로 열이 이어지게 함</td></tr></table>
+<p class="small">주의 : 소스 CSS의 로고 선택자는 <code>header .logo a img</code>인데, HTML은 <code>&lt;a class="logo"&gt;&lt;img&gt;</code> 구조라 <code>.logo</code> 안에 <code>a</code>가 없어 이 규칙은 적용되지 않습니다(로고 이미지는 원본 크기). 소스는 그대로 두었고, 이 구조에서는 <code>header .logo img</code>가 맞는 선택자입니다.</p>
+<h3>jQuery 핵심</h3>
+<pre>// main 또는 sub 위에 마우스가 있으면 서브 메뉴 열기
+$(".main, .sub").on("mouseover", function() {
+  $(".sub").stop().slideDown();
+});
+
+// 벗어나면 닫기
+$(".main, .sub").on("mouseout", function() {
+  $(".sub").stop().slideUp();
+});</pre>
+<div class="point"><b>기억하기</b> : main과 sub를 함께 선택(<code>".main, .sub"</code>)해 두 영역 사이를 이동해도 메뉴가 닫히지 않게 합니다. <code>.stop()</code>은 애니메이션이 겹쳐 쌓이는 것을 막습니다.</div>
+</section>
+
+<section id="slide">
+<h2>02. 슬라이드 (가로형 무한 반복)</h2>
+<div class="point"><b>암기 키워드</b> : 가로 배치(flex) → 너비 계산 → left 이동 → left 초기화 → 첫 번째 요소를 마지막으로 이동</div>
+<h3>HTML 구조</h3>
+<pre>&lt;section id="slides"&gt;
+  &lt;div class="slides"&gt;
+    &lt;a href="#" class="slide"&gt;&lt;img src="images/slide1.jpg" alt=""&gt;&lt;/a&gt;
+    &lt;a href="#" class="slide"&gt;&lt;img src="images/slide2.jpg" alt=""&gt;&lt;/a&gt;
+    &lt;a href="#" class="slide"&gt;&lt;img src="images/slide3.jpg" alt=""&gt;&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</pre>
+<h3>CSS 핵심</h3>
+<pre>#slides { height: 300px; overflow: hidden; }
+.slides { position: relative; display: flex; }
+.slides .slide { width: 1200px; height: 300px; }
+.slides .slide img { width: 1200px; height: 100%; }</pre>
+<h3>jQuery 핵심 코드</h3>
+<pre>const speed = 500, time = 2000;
+const $slide = $(".slide");
+const $box = $(".slides");
+const size = $slide.width();
+
+// 슬라이드 전체 너비 = 한 장 너비 x 개수
+$box.width(size * $slide.length);
+
+setInterval(function() {
+  $box.animate({ left: -size }, speed, function() {
+    $box.css("left", "0");              // 위치 초기화
+    $box.append($(".slide").first());   // 첫 장을 맨 뒤로
+  });
+}, time);</pre>
+<table><tr><th>코드</th><th>역할</th></tr>
+<tr><td><code>$slide.width()</code></td><td>슬라이드 한 장의 너비(1200px)</td></tr>
+<tr><td><code>$slide.length</code></td><td>슬라이드 개수(3)</td></tr>
+<tr><td><code>$box.width(size * $slide.length)</code></td><td>가로로 늘어선 .slides 전체 너비 설정</td></tr>
+<tr><td><code>animate({ left: -size })</code></td><td>한 장 너비만큼 왼쪽으로 이동</td></tr>
+<tr><td><code>css("left", "0")</code></td><td>이동 위치 초기화</td></tr>
+<tr><td><code>append($(".slide").first())</code></td><td>첫 슬라이드를 마지막으로 이동</td></tr></table>
+<div class="point"><b>한 줄 암기</b> : 왼쪽으로 한 장 이동하고, left를 0으로 되돌리고, 첫 장을 뒤로 보냅니다.</div>
+<p class="small">세로 슬라이드와 다른 점 : <code>flex-direction: column</code>이 없고(기본 가로), <code>height()/top</code> 대신 <code>width()/left</code>를 사용합니다.</p>
+</section>
+
+<section id="contents">
+<h2>03. 콘텐츠 (공지사항 + 갤러리 별도 + 바로가기)</h2>
+<div class="point"><b>암기 키워드</b> : 3열 Grid / 1열 공지사항(탭 라벨) / 2열 갤러리 이미지 3개(탭 라벨) / 3열 바로가기(goto.jpg)</div>
+<h3>HTML 구조</h3>
+<pre>&lt;section id="contents"&gt;
+  &lt;!-- 1열 : 공지사항 --&gt;
+  &lt;div&gt;
+    &lt;div class="tab-menu"&gt;&lt;a href="#" class="menu-item active"&gt;공지사항&lt;/a&gt;&lt;/div&gt;
+    &lt;div class="content-item"&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="#" class="btn-modal"&gt;&lt;span&gt;레이어 팝업 - 공지사항1&lt;/span&gt;&lt;span&gt;2027.01.01&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;&lt;span&gt;공지사항2&lt;/span&gt;&lt;span&gt;2027.01.01&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;&lt;span&gt;공지사항3&lt;/span&gt;&lt;span&gt;2027.01.01&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;&lt;span&gt;공지사항4&lt;/span&gt;&lt;span&gt;2027.01.01&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- 2열 : 갤러리 --&gt;
+  &lt;div&gt;
+    &lt;div class="tab-menu"&gt;&lt;a href="#" class="menu-item"&gt;갤러리&lt;/a&gt;&lt;/div&gt;
+    &lt;div class="content-item"&gt;
+      &lt;div class="gallery"&gt;
+        &lt;a href="#" class="item"&gt;&lt;img src="images/g1.jpg" alt="갤러리1"&gt;&lt;/a&gt;
+        &lt;a href="#" class="item"&gt;&lt;img src="images/g2.jpg" alt="갤러리2"&gt;&lt;/a&gt;
+        &lt;a href="#" class="item"&gt;&lt;img src="images/g3.jpg" alt="갤러리3"&gt;&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- 3열 : 바로가기 --&gt;
+  &lt;div&gt;
+    &lt;a href="#" class="link"&gt;&lt;img src="images/goto.jpg" alt="바로가기"&gt;&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</pre>
+<h3>CSS 핵심</h3>
+<pre>#contents { height: 200px; display: grid; grid-template-columns: repeat(3, 1fr); }
+.tab-menu { display: flex; height: 40px; }
+.tab-menu .menu-item { width: 100px; height: 40px; line-height: 40px; text-align: center; background: var(--main); color: #fff; }
+.content-item ul li a { display: flex; height: 40px; justify-content: space-between; align-items: center; padding: 0 20px; }
+
+.gallery { width: 100%; height: 160px; display: flex; justify-content: space-evenly; align-items: center; }
+.link img { width: 100%; }</pre>
+<h3>레이아웃 기억</h3>
+<ul><li><code>grid-template-columns: repeat(3, 1fr)</code> : 콘텐츠를 3등분합니다.</li><li><code>.tab-menu .menu-item</code> : 공지사항/갤러리는 각각 따로 둔 제목 라벨이며, 탭 전환 JS는 없습니다.</li><li><code>justify-content: space-between</code> : 공지 제목과 날짜를 양 끝으로 배치합니다.</li><li><code>justify-content: space-evenly</code> : 갤러리 이미지 3개를 같은 간격으로 배치합니다.</li></ul>
+<p class="small">참고 : 유형분석.md의 B4 콘텐츠는 "배너"로 적혀 있지만, 쉬운완성2/B-4 소스는 3열에 바로가기(goto.jpg, class="link")를 사용하며 banner.jpg는 사용하지 않습니다. 소스를 따랐습니다.</p>
+</section>
+
+<section id="footer">
+<h2>04. 푸터 (하단 메뉴 · Copy | 패밀리 사이트)</h2>
+<div class="point"><b>암기 키워드</b> : footer(Flex, space-between) → .inner(하단 메뉴 위, Copy 아래) + .family(select) 오른쪽</div>
+<h3>HTML 구조</h3>
+<pre>&lt;footer&gt;
+  &lt;div class="inner"&gt;
+    &lt;nav class="fnb"&gt;
+      &lt;a href="#"&gt;하단메뉴1&lt;/a&gt;
+      &lt;a href="#"&gt;하단메뉴2&lt;/a&gt;
+      &lt;a href="#"&gt;하단메뉴3&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;p class="copy"&gt;Copyright ⓒ ALOHA CLASS. All Rights Reserved&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="family"&gt;
+    &lt;select name="family" id="family"&gt;
+      &lt;option value="#"&gt;사이트 1&lt;/option&gt;
+      &lt;option value="#"&gt;사이트 2&lt;/option&gt;
+      &lt;option value="#"&gt;사이트 3&lt;/option&gt;
+      &lt;option value="#"&gt;사이트 4&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+&lt;/footer&gt;</pre>
+<h3>CSS 핵심</h3>
+<pre>footer { display: flex; justify-content: space-between; align-items: center; }
+
+footer .inner { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+footer .fnb { display: flex; gap: 10px; }
+footer .fnb a { font-size: 12px; }
+footer .copy { font-size: 12px; }
+
+footer .family { padding: 0 20px; }
+footer .family select { background: #eee; color: var(--main); padding: 5px 10px; border-radius: 5px; }</pre>
+<table><tr><th>코드</th><th>역할</th></tr>
+<tr><td><code>footer { display: flex; justify-content: space-between }</code></td><td>.inner 영역과 .family 영역을 좌우로 배치</td></tr>
+<tr><td><code>.inner { flex-direction: column; align-items: center; gap: 10px }</code></td><td>하단 메뉴(.fnb)와 Copy를 세로로 쌓고 가운데 정렬</td></tr>
+<tr><td><code>.fnb { display: flex; gap: 10px }</code></td><td>하단 메뉴 링크를 가로로 나열</td></tr>
+<tr><td><code>.family select</code></td><td>패밀리 사이트 select 꾸미기 (배경 #eee, 글자 주조색)</td></tr></table>
+<p class="small">참고 : 푸터에 로고가 없는 구성입니다(유형분석 B4 : 하단 메뉴와 Copy 왼쪽, Family 오른쪽). 소스 CSS는 <code>.inner</code>를 <code>width: 100%</code> + <code>align-items: center</code>로 두어 하단 메뉴와 Copy가 왼쪽 끝이 아니라 .family를 뺀 영역의 가운데에 놓입니다. select 첫 옵션도 "패밀리 사이트"가 아니라 "사이트 1"입니다. 소스는 그대로 두었습니다.</p>
+</section>
+
+<section id="modal">
+<h2>05. 레이어 팝업 (공지사항 클릭)</h2>
+<div class="point"><b>암기 키워드</b> : 기본 숨김 → 공지사항 클릭 시 표시 → 닫기 버튼 클릭 시 숨김</div>
+<h3>HTML 구조</h3>
+<pre>&lt;!-- 공지사항 링크 --&gt;
+&lt;li&gt;&lt;a href="#" class="btn-modal"&gt;&lt;span&gt;레이어 팝업 - 공지사항1&lt;/span&gt;&lt;span&gt;2027.01.01&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+
+&lt;!-- 레이어 팝업 --&gt;
+&lt;div id="modal"&gt;
+  &lt;div class="inner"&gt;
+    &lt;h1&gt;레이어 팝업 제목&lt;/h1&gt;
+    &lt;p&gt;레이어 팝업 내용입니다.&lt;/p&gt;
+    &lt;button class="btn-modal"&gt;닫기&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+<h3>CSS 핵심</h3>
+<pre>#modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 100; }
+#modal .inner { background: #fff; padding: 20px; border: 1px solid #000; border-radius: 8px; width: 400px; text-align: center; }
+#modal h1 { margin-bottom: 20px; color: var(--main); }
+#modal p { margin-bottom: 20px; }
+#modal button { background: var(--main); color: #fff; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }</pre>
+<h3>jQuery 핵심</h3>
+<pre>// 공지사항 링크와 닫기 버튼 모두 .btn-modal
+$(".btn-modal").on("click", function() {
+  $("#modal").toggle();
+});</pre>
+<div class="point"><b>기억하기</b> : 열기(공지 링크)와 닫기(버튼) 둘 다 <code>.btn-modal</code> 클래스를 달고 <code>toggle()</code> 한 줄로 처리합니다. 팝업은 <code>#modal { display: none }</code>으로 처음에 숨기고, <code>position: fixed</code> + <code>top/left 50%</code> + <code>translate(-50%, -50%)</code>로 화면 가운데에 띄웁니다.</div>
+<p class="small">주의 : 소스에는 <code>e.preventDefault()</code>가 없어 <code>href="#"</code> 링크를 누르면 페이지가 맨 위로 이동할 수 있습니다. 소스 코드는 그대로 두고 노트에만 적어 둡니다.</p>
+</section>
+
+<section id="files">
+<h2>06. 최종 파일 구조</h2>
+<h3>프로젝트 폴더</h3>
+<pre>프로젝트/
+├─ index.html
+├─ css/
+│  └─ style.css
+├─ images/
+│  ├─ banner.jpg
+│  ├─ g1.jpg
+│  ├─ g2.jpg
+│  ├─ g3.jpg
+│  ├─ goto.jpg
+│  ├─ logo.png
+│  ├─ slide1.jpg
+│  ├─ slide2.jpg
+│  ├─ slide3.jpg
+│  ├─ sns1.jpg
+│  ├─ sns2.jpg
+│  └─ sns3.jpg
+└─ script/
+   ├─ jquery-1.12.3.js
+   └─ script.js</pre>
+<p class="small">images 목록은 쉬운완성2/B-4/images 실제 파일과 같습니다. sns1~3.jpg는 폴더에 있지만 index.html에서는 사용하지 않습니다.</p>
+<h3>script.js 기본 틀</h3>
+<pre>$(function() {
+  // 1. 가로 100% 멀티메뉴
+  $(".main, .sub").on("mouseover", function() { $(".sub").stop().slideDown(); });
+  $(".main, .sub").on("mouseout", function() { $(".sub").stop().slideUp(); });
+
+  // 2. 슬라이드(가로 무한반복)
+  const speed = 500, time = 2000;
+  const $slide = $(".slide");
+  const $box = $(".slides");
+  const size = $slide.width();
+  $box.width(size * $slide.length);
+  setInterval(function() {
+    $box.animate({ left: -size }, speed, function() {
+      $box.css("left", "0");
+      $box.append($(".slide").first());
+    });
+  }, time);
+
+  // 3. 레이어 팝업
+  $(".btn-modal").on("click", function() { $("#modal").toggle(); });
+});</pre>
+<div class="point"><b>참고</b> : B-4 script.js에는 탭 전환 코드가 없습니다. 슬라이드만 B-2와 달리 width()/left 기반의 가로 방식입니다.</div>
+</section>
+
+<section>
+<h2>시험 직전 체크리스트</h2>
+<div class="check">✅ 제공로고 : 그대로 사용</div>
+<div class="check">✅ 슬라이드 이미지 : 포토샵에 드래그 하고, 텍스트(T) 주어진 텍스트 이미지 위에 쓰고, 웹용으로 저장 ctrl+alt+shift+S -> jpg 저장</div>
+<div class="check">✅ header에 <code>position: relative</code>, <code>nav.sub</code>에 <code>position: absolute; top: 100%; width: 100%</code>를 적용했나요?</div>
+<div class="check">✅ 서브 메뉴(<code>ul.sub-menu</code> 4개)가 헤더 바로 아래에서 전체 너비로 펼쳐지고, 처음에는 <code>display: none</code>인가요?</div>
+<div class="check">✅ <code>".main, .sub"</code> 모두에 mouseover/mouseout을 걸어 메뉴 사이를 이동해도 닫히지 않나요?</div>
+<div class="check">✅ 슬라이드 영역에 <code>overflow: hidden</code>, <code>.slides</code>는 <code>display: flex</code>(가로)인가요?</div>
+<div class="check">✅ <code>$slide.width()</code>로 전체 너비를 계산하고 <code>left: -size</code>로 이동한 뒤 left 0 초기화 + 첫 번째 요소를 마지막으로 보냈나요?</div>
+<div class="check">✅ 콘텐츠는 3열 Grid(공지사항 / 갤러리 / 바로가기)로 나뉘나요?</div>
+<div class="check">✅ 푸터는 Flex(<code>space-between</code>)로 하단 메뉴·Copy와 패밀리 사이트를 좌우로 배치했나요?</div>
+<div class="check">✅ 팝업은 처음에 숨겨져 있고, 공지 링크로 열고 닫기 버튼으로 닫히나요?</div>
+<div class="check">✅ HTML의 이미지 경로와 실제 파일명(logo.png 등)이 일치하나요?</div>
+<div class="check">✅ 전체 용량 10MB 미만인가요?</div>
+</section>
+<footer class="note">ALOHA CLASS · B-4 빠른 암기 노트</footer>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  // 코드 블록에 언어를 지정해 정확하게 하이라이트합니다.
+  const languageMap = {
+    "header": ["html", "css", "css", "javascript"],
+    "slide": ["html", "css", "javascript"],
+    "contents": ["html", "css"],
+    "footer": ["html", "css"],
+    "modal": ["html", "css", "javascript"],
+    "files": ["plaintext", "javascript"]
+  };
+
+  Object.entries(languageMap).forEach(function(entry) {
+    const section = document.getElementById(entry[0]);
+    if (!section) return;
+
+    section.querySelectorAll("pre").forEach(function(pre, index) {
+      const code = document.createElement("code");
+      code.className = "language-" + (entry[1][index] || "plaintext");
+      code.innerHTML = pre.innerHTML;
+      pre.innerHTML = "";
+      pre.appendChild(code);
+      hljs.highlightElement(code);
+    });
+  });
+});
+</script>
+
+</body>
+</html>

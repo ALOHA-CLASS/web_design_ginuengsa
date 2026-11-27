@@ -11,14 +11,14 @@ $(function() {
   // 슬라이드(세로 무한반복)
   const speed = 500, time = 2000;
   const $slide = $(".slide");
-  const $container = $(".slides");
+  const $box = $(".slides");
   const size = $slide.height();
-  $container.height(size * $slide.length);
+  $box.height(size * $slide.length);
   setInterval(function() {
-    $container.animate({ top: -size }, speed,
+    $box.animate({ top: -size }, speed,
       function() {
-        $container.css("top", "0");
-        $container.append($(".slide").first());
+        $box.css("top", "0");
+        $box.append($(".slide").first());
       });
   }, time);
 
